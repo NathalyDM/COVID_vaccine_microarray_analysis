@@ -1,5 +1,5 @@
 
-MFI <- read.csv("Input/MULTICOV-AB_Results.csv",h=T)
+MFI <- read.csv("MULTICOV-AB_Results.csv",h=T)
 #Convert dT (Time between Infection or Vaccination 1/2) from factor to numeric
 MFI[,"dT1"] <- as.numeric(as.character(MFI[,"dT1"]))
 MFI[,"dT2"] <- as.numeric(as.character(MFI[,"dT2"]))
@@ -59,6 +59,7 @@ df_ig_vacc2<-data.frame(
 summary(lm(y~x,df_ig_vacc2[df_ig_vacc2$Variant=="UK",]))
 summary(lm(y~x,df_ig_vacc2[df_ig_vacc2$Variant=="AF",]))
 
+library(ggplot2)
 ggplot(df_ig_vacc2, aes(x=x, y=y, color=Variant)) + 
   geom_point(size = 2) +
   scale_shape_manual(values = c(5, 16)) +
@@ -67,12 +68,3 @@ ggplot(df_ig_vacc2, aes(x=x, y=y, color=Variant)) +
   ylab('Nucleocaspide IgG (normalized MFI)')+
   theme_minimal() + geom_smooth(method=lm)+
   theme(legend.position = "top")
-
-
-points(tmp[tmp$COVID.Status=="Vaccinated"&tmp$dT2<=0,"Anteo.RBD.WT"],
-       tmp[tmp$COVID.Status=="Vaccinated"&tmp$dT2<=0,"Anteo.RBD.UK"],col=mycol[2],pch=1,lwd=1.5,cex=1)
-points(tmp[tmp$COVID.Status=="Vaccinated"&tmp$dT2>0,"Anteo.RBD.WT"],
-       tmp[tmp$COVID.Status=="Vaccinated"&tmp$dT2>0,"Anteo.RBD.UK"],col=mycol[3],pch=1,lwd=1.5,cex=1)
-legend("topleft",c("Infected","Pre 2nd vaccination","Post 2nd vaccination"),fill=mycol)
-abline(a=0,b=1,lty=2,col="gray30")
-legend("bottomright",paste("Kendall's tau\n",round(cor(tmp[,"Anteo.RBD.WT"],tmp[,"Anteo.RBD.UK"],method="kendall"),3)),bty="n")
